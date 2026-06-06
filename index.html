@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>משחק הצלת הנסיכה</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="introScreen" class="screen active">
+    <div class="container">
+      <div class="introGrid">
+        <div class="card heroCard">
+          <h1 class="heroTitle">👑 משחק הצלת הנסיכה</h1>
+          <p class="subtitle">משחק אינטראקטיבי עם שני שלבים, מסלולי משחק ושאלות כפל פשוטות.</p>
+
+          <div class="story">
+            <strong>הסיפור:</strong> הנסיכה מחכה בטירה. כדי להציל אותה צריך לעבור שני מסלולים,
+            לענות נכון על שאלות, ולהתקדם עד סוף המשחק.
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <strong>שלב 1</strong>
+              מסלול כפל קל עם 20 תחנות: קבוצות שוות, כפל ב־1, ב־2 וב־3.
+            </div>
+            <div class="step">
+              <strong>שלב 2</strong>
+              מסלול סופי עם 6 שאלות סיפור פשוטות של כפל בלבד, ובסוף מגיעים לטירה.
+            </div>
+          </div>
+
+          <div class="brand">חנא שדאד - קלינאי תקשורת</div>
+        </div>
+
+        <div class="card characterPanel">
+          <h2>בחרו דמות למשחק</h2>
+          <div class="charGrid">
+            <button class="charCard" data-avatar="boy" type="button">
+              <img class="charImg" src="hero_boy.png" alt="ילד אמיץ">
+              <span class="charName">הילד האמיץ</span>
+              <span class="charDesc">מהיר, שמח ומוכן להציל את הנסיכה.</span>
+            </button>
+
+            <button class="charCard" data-avatar="dino" type="button">
+              <img class="charImg" src="hero_dinosaur.png" alt="דינוזאור אמיץ">
+              <span class="charName">הדינוזאור האמיץ</span>
+              <span class="charDesc">חמוד, חזק ויוצא למסע קסום.</span>
+            </button>
+          </div>
+          <button id="beginBtn" class="mainBtn" type="button" disabled>התחל משחק</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="container gameContainer">
+      <div class="topBar">
+        <div class="card titleBox">
+          <strong id="stageTitle">שלב 1 – מסלול הכפל</strong>
+          <span id="stageSubtitle">ענו על השאלות והתקדמו לאורך המסלול.</span>
+        </div>
+
+        <div class="card mini">
+          <span class="miniLabel">ניקוד כולל</span>
+          <span class="miniValue" id="scoreTotal" class="ltrStat">0</span>
+        </div>
+
+        <div class="card mini">
+          <span class="miniLabel">הדמות שבחרתם</span>
+          <div class="heroPreview">
+            <img id="selectedHeroImg" src="hero_boy.png" alt="דמות">
+            <strong id="selectedHeroName">הילד האמיץ</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="card boardCard">
+          <div class="boardWrap">
+            <img id="boardImg" class="boardImg" src="board_level_1.png" alt="לוח המשחק">
+            <img id="token" class="token" src="hero_boy.png" alt="דמות המשחק">
+          </div>
+        </div>
+
+        <div class="card sidePanel">
+          <h3>מצב המשחק</h3>
+          <div class="statRow"><span>שלב</span><strong id="stageNumberText" class="ltrStat">1 / 2</strong></div>
+          <div class="statRow"><span>תחנה</span><strong id="stationText" class="ltrStat">1 / 20</strong></div>
+          <div class="statRow"><span>מטרה</span><strong id="goalText">להשלים את השלב הראשון</strong></div>
+          <div class="progressOuter"><div id="progressBar" class="progressInner"></div></div>
+
+          <button id="openQuestionBtn" class="actionBtn" type="button">פתח שאלה</button>
+          <button id="fullScreenBtn" class="actionBtn projectorBtn" type="button">מסך מלא</button>
+
+          <div id="statusText" class="status">ברוכים הבאים! לחצו על “פתח שאלה” כדי להתחיל.</div>
+
+          <div class="smallHelp">
+            1. פותחים שאלה<br>
+            2. עונים נכון<br>
+            3. הדמות מתקדמת<br>
+            4. מצילים את הנסיכה 👑
+          </div>
+        </div>
+      </div>
+
+      <div class="footerNote">בכל תשובה נכונה הדמות מתקדמת אוטומטית. אחר כך לוחצים שוב על “פתח שאלה”.</div>
+
+      </div>
+  </section>
+
+  <div id="questionOverlay" class="overlay">
+    <div class="modal">
+      <div class="badges">
+        <span class="badge" id="badgeStage">שלב 1</span>
+        <span class="badge" id="badgeStation">תחנה 1</span>
+      </div>
+      <div id="questionText" class="questionText"></div>
+      <div id="visualBox" class="visualBox"></div>
+      <div id="optionsBox" class="options"></div>
+      <div id="feedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <div id="transitionOverlay" class="overlay">
+    <div class="modal center">
+      <div class="bigIcon">🌟</div>
+      <h2>כל הכבוד! סיימתם את שלב 1</h2>
+      <p>עכשיו עוברים למסלול השני. שם מחכה הטירה, ובסוף תצילו את הנסיכה.</p>
+      <div class="confetti">🎉 ✨ 👑 ✨ 🎉</div>
+      <button id="goStage2Btn" class="nextBtn" type="button">המשך לשלב 2</button>
+    </div>
+  </div>
+
+  <div id="finishOverlay" class="overlay">
+    <div class="modal center">
+      <div class="bigIcon">👑</div>
+      <h2>הצלחתם להציל את הנסיכה!</h2>
+      <p id="finishText">עניתם נכון על השאלות והגעתם אל הטירה.</p>
+
+      <div class="finishRow">
+        <div class="finishCard">
+          <img id="finishHeroImg" src="hero_boy.png" alt="הדמות שנבחרה">
+          <strong id="finishHeroName">הילד האמיץ</strong>
+        </div>
+        <div class="finishCard">
+          <div class="princessEmoji">👸</div>
+          <strong>הנסיכה ניצלה!</strong>
+        </div>
+      </div>
+
+      <div class="confetti">🎊 🎊 ✨ ✨ 🎊 🎊</div>
+      <button id="playAgainBtn" class="nextBtn" type="button">שחקו שוב</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
